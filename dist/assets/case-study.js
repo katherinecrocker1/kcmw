@@ -131,16 +131,82 @@ for (const gallery of document.querySelectorAll('.website-redesign')) {
 
   const dialog = gallery.querySelector('.redesign-lightbox');
   const preview = dialog.querySelector('img');
+  const viewport = dialog.querySelector('.gallery-lightbox-viewport');
+  const zoomOut = dialog.querySelector('.gallery-zoom-out');
+  const zoomIn = dialog.querySelector('.gallery-zoom-in');
+  const zoomReset = dialog.querySelector('.gallery-zoom-reset');
+  const zoomLevel = dialog.querySelector('.gallery-zoom-level');
+  const zoomSteps = [1, 1.5, 2, 3, 4, 6, 8];
+  let zoomIndex = 0;
+  let drag;
   const caption = dialog.querySelector('.gallery-lightbox-caption');
   const previous = dialog.querySelector('.gallery-lightbox-prev');
   const next = dialog.querySelector('.gallery-lightbox-next');
   let screenshots = [];
   let index = 0;
 
+  function setZoom(step) {
+    const viewportBounds = viewport.getBoundingClientRect();
+    const oldBounds = preview.getBoundingClientRect();
+    const centerX = viewportBounds.left + viewport.clientWidth / 2;
+    const centerY = viewportBounds.top + viewport.clientHeight / 2;
+    const relativeX = oldBounds.width ? (centerX - oldBounds.left) / oldBounds.width : .5;
+    const relativeY = oldBounds.height ? (centerY - oldBounds.top) / oldBounds.height : .5;
+
+    zoomIndex = step;
+    const scale = zoomSteps[step];
+    const fitScale = Math.min(1, viewport.clientWidth / preview.naturalWidth,
+      viewport.clientHeight / preview.naturalHeight);
+    preview.style.width = step ? `${preview.naturalWidth * fitScale * scale}px` : '';
+    viewport.classList.toggle('is-zoomed', step > 0);
+    zoomLevel.value = `${Math.round(scale * 100)}%`;
+    zoomOut.disabled = zoomReset.disabled = step === 0;
+    zoomIn.disabled = step === zoomSteps.length - 1 || !preview.naturalWidth;
+
+    const bounds = preview.getBoundingClientRect();
+    viewport.scrollTo(
+      step ? viewport.scrollLeft + bounds.left + relativeX * bounds.width - centerX : 0,
+      step ? viewport.scrollTop + bounds.top + relativeY * bounds.height - centerY : 0
+    );
+  }
+
+  zoomIn.addEventListener('click', () => setZoom(zoomIndex + 1));
+  zoomOut.addEventListener('click', () => setZoom(zoomIndex - 1));
+  zoomReset.addEventListener('click', () => setZoom(0));
+  preview.addEventListener('load', () => setZoom(zoomIndex));
+  window.addEventListener('resize', () => {
+    if (dialog.open) setZoom(zoomIndex);
+  });
+
+  viewport.addEventListener('pointerdown', event => {
+    if (!zoomIndex || event.pointerType !== 'mouse' || event.button !== 0 || event.target !== preview) return;
+    drag = {
+      id: event.pointerId,
+      x: event.clientX + viewport.scrollLeft,
+      y: event.clientY + viewport.scrollTop
+    };
+    viewport.setPointerCapture(event.pointerId);
+    viewport.classList.add('is-dragging');
+    event.preventDefault();
+  });
+  viewport.addEventListener('pointermove', event => {
+    if (event.pointerId === drag?.id) {
+      viewport.scrollTo(drag.x - event.clientX, drag.y - event.clientY);
+    }
+  });
+  viewport.addEventListener('lostpointercapture', () => {
+    drag = undefined;
+    viewport.classList.remove('is-dragging');
+  });
+
   function showScreenshot(position) {
+    setZoom(0);
     index = (position + screenshots.length) % screenshots.length;
     const link = screenshots[index];
-    preview.src = link.href;
+    if (preview.src !== link.href) {
+      zoomIn.disabled = true;
+      preview.src = link.href;
+    }
     preview.alt = link.querySelector('img').alt;
     caption.textContent = link.closest('figure').querySelector('figcaption').firstChild.textContent.trim();
   }
@@ -148,6 +214,7 @@ for (const gallery of document.querySelectorAll('.website-redesign')) {
   previous.addEventListener('click', () => showScreenshot(index - 1));
   next.addEventListener('click', () => showScreenshot(index + 1));
   dialog.addEventListener('keydown', event => {
+    if (viewport.classList.contains('is-zoomed') && event.target === viewport) return;
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault();
       showScreenshot(index + (event.key === 'ArrowLeft' ? -1 : 1));
