@@ -214,6 +214,8 @@
 
 @media (max-width: 760px) {
   .home .container, .home .header-inner { width: calc(100% - 2rem); }
+  .home .logo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .home .clients .logo-grid img { max-width: min(83.6%, 166.25px); margin-inline: auto; }
   .home .highlights { grid-template-columns: 1fr; margin-top: -1.75rem; }
   .skills-directory { grid-template-columns: 1fr; }
   .services-layout { grid-template-columns: 1fr; }
