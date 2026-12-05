@@ -917,32 +917,9 @@ a.button:is(:hover, :focus-visible), .case-content a.guten-button:is(:hover, :fo
   aspect-ratio: auto;
 }
 
-.image-preview { cursor: zoom-in; }
-.image-preview-link { position: relative; }
-
-.image-preview-button {
-  position: absolute;
-  z-index: 1;
-  top: .5rem;
-  right: .5rem;
-  min-height: 44px;
-  padding: .35rem .65rem;
-  border: 1px solid #ffffff99;
-  border-radius: .45rem;
-  background: #12141e;
-  color: white;
-  font: inherit;
-  cursor: zoom-in;
-}
-
-@media (hover: hover) {
-  .image-preview-button { opacity: 0; }
-  .image-preview-link:is(:hover, :focus-within) .image-preview-button { opacity: 1; }
-}
-
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  img:not(dialog img, .logo-grid img) { transition: transform 180ms ease-out; }
-  :is(img:hover, a:hover img, .image-preview-link:focus-within img):not(dialog img, .logo-grid img) {
+  :is(.gallery-track, .redesign-versions) img { transition: transform 180ms ease-out; }
+  :is(.gallery-track, .redesign-versions) a:is(:hover, :focus-visible) img {
     transform: scale(1.04);
   }
 }

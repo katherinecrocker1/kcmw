@@ -242,38 +242,3 @@ for (const gallery of document.querySelectorAll('.website-redesign')) {
     })), links.indexOf(link));
   });
 }
-
-for (const image of document.querySelectorAll('main img')) {
-  if (image.closest('.gallery-track, .redesign-versions, .logo-grid')) continue;
-  const link = image.closest('a');
-  const title = image.alt || link?.closest('.project-card')?.querySelector('h2')?.textContent
-    || image.closest('.case-hero')?.querySelector('h1')?.textContent
-    || document.querySelector('h1')?.textContent.trim() || 'Image';
-  const enlarge = () => openImageViewer([{
-    src: image.currentSrc || image.src,
-    alt: title,
-    caption: title
-  }]);
-
-  if (link) {
-    link.parentElement.classList.add('image-preview-link');
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'image-preview-button';
-    button.setAttribute('aria-label', `Enlarge image: ${title}`);
-    button.textContent = 'Zoom';
-    button.addEventListener('click', enlarge);
-    link.after(button);
-  } else {
-    image.classList.add('image-preview');
-    image.tabIndex = 0;
-    image.setAttribute('role', 'button');
-    image.setAttribute('aria-label', `Enlarge image: ${title}`);
-    image.addEventListener('click', enlarge);
-    image.addEventListener('keydown', event => {
-      if (event.key !== 'Enter' && event.key !== ' ') return;
-      event.preventDefault();
-      enlarge();
-    });
-  }
-}

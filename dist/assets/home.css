@@ -131,9 +131,9 @@
   color: #25283a;
   box-shadow: var(--frosted-shadow);
 }
-.home .clients .logo-grid img { filter: invert(1); opacity: .92; }
+.home .clients .logo-grid img { height: auto; filter: invert(1); opacity: .92; }
 .home .clients h2 { font-size: clamp(1.75rem, 4vw, 2.6rem); }
-.home .logo-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(.35rem, 2.5vw, 2rem); margin-top: 1.5rem; }
+.home .logo-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: clamp(.35rem, 2.5vw, 2rem); margin-top: 1.5rem; }
 
 .home .section-intro .lede { margin-top: .8rem; }
 .skills-directory {
@@ -215,6 +215,7 @@
 @media (max-width: 760px) {
   .home .container, .home .header-inner { width: calc(100% - 2rem); }
   .home .logo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .home .logo-grid li:nth-child(3n + 1):last-child { grid-column: 2; }
   .home .clients .logo-grid img { max-width: min(83.6%, 166.25px); margin-inline: auto; }
   .home .highlights { grid-template-columns: 1fr; margin-top: -1.75rem; }
   .home .highlights article {
