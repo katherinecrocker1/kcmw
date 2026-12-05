@@ -244,7 +244,7 @@ for (const gallery of document.querySelectorAll('.website-redesign')) {
 }
 
 for (const image of document.querySelectorAll('main img')) {
-  if (image.closest('.gallery-track, .redesign-versions')) continue;
+  if (image.closest('.gallery-track, .redesign-versions, .logo-grid')) continue;
   const link = image.closest('a');
   const title = image.alt || link?.closest('.project-card')?.querySelector('h2')?.textContent
     || image.closest('.case-hero')?.querySelector('h1')?.textContent

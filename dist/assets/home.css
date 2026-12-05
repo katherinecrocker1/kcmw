@@ -217,6 +217,15 @@
   .home .logo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .home .clients .logo-grid img { max-width: min(83.6%, 166.25px); margin-inline: auto; }
   .home .highlights { grid-template-columns: 1fr; margin-top: -1.75rem; }
+  .home .highlights article {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: .75rem;
+  }
+  .home .highlights img { grid-row: 1; }
+  .home .highlights h2 { margin-top: 0; }
+  .home .highlights p { grid-column: 1 / -1; }
   .skills-directory { grid-template-columns: 1fr; }
   .services-layout { grid-template-columns: 1fr; }
   .skills-directory article + article { border-left: 0; border-top: 1px solid #b8c3e030; }
@@ -238,11 +247,11 @@
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .home :is(.highlights article, .service-list article, .logo-grid img, .button) {
+  .home :is(.highlights article, .service-list article, .button) {
     transition: transform 240ms ease, box-shadow 240ms ease, background-color 180ms ease;
   }
   .home :is(.highlights article, .service-list article):hover { transform: translateY(-5px); }
-  .home :is(.button, .logo-grid img):hover { transform: translateY(-2px); }
+  .home .button:hover { transform: translateY(-2px); }
   .home .service-list article:hover { box-shadow: inset 0 1px #ffffff38, 0 12px 24px #25283a26; }
 }
 
